@@ -23,5 +23,11 @@ jobs:
           node-version: '24'
       - name: Run alignment tests
         run: node --test transport-alignment.test.mts ivshmem-frame-ring.test.mts
+      - name: Compile and run strict C11 ivshmem ring ABI test
+        run: |
+          cc -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror \
+            native/ivshmem_frame_ring.c native/ivshmem_frame_ring_test.c \
+            -o /tmp/ivshmem_frame_ring_test
+          /tmp/ivshmem_frame_ring_test
       - name: Verify transport plan output
         run: node win-omarchy.mts --plan
