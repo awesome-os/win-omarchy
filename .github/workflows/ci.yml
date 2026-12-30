@@ -22,6 +22,6 @@ jobs:
         with:
           node-version: '24'
       - name: Run alignment tests
-        run: node --test transport-alignment.test.mts
+        run: node --test transport-alignment.test.mts ivshmem-frame-ring.test.mts
       - name: Verify transport plan output
         run: node win-omarchy.mts --plan
